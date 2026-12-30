@@ -13,4 +13,9 @@
 #     justification: "No fixed package yet; the vulnerable code path is not reachable (no TLS server)."
 #     owner: fchicout
 #     expires: 2026-12-31
-exceptions: []
+exceptions:
+  - id: CVE-2026-137940
+    tool: pip-audit
+    justification: "Pillow ImageMath crash (medium); 13.0.0 is the latest release, no fix yet. The app does not import ImageMath. Remove when a fixed Pillow ships."
+    owner: fchicout
+    expires: 2027-02-28
