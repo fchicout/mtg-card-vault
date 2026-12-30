@@ -12,7 +12,13 @@ RUN npm run build
 FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
 # Pick up OS security fixes published after the base image was built (e.g. curl), then drop privileges.
 USER root
-RUN apk upgrade --no-cache
+# apk upgrade cannot move nginx: the base image pins its exact version. When the image lags behind a
+# security release, take the newest patch of the same minor from nginx.org (signing key already in the image).
+RUN apk upgrade --no-cache \
+ && apk add --no-cache --upgrade \
+      --repository "https://nginx.org/packages/alpine/v$(cut -d. -f1,2 /etc/alpine-release)/main" \
+      'nginx~1.30' 'nginx-module-geoip~1.30' 'nginx-module-image-filter~1.30' \
+      'nginx-module-njs~1.30' 'nginx-module-xslt~1.30'
 USER 101
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY security-headers.conf /etc/nginx/security-headers.conf
