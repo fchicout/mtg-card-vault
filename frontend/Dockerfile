@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 # Base images are pinned by digest (reproducible builds); Dependabot proposes the updates.
 # Build stage: install locked dependencies and produce the static bundle.
-FROM node:24-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8 AS build
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -12,7 +12,13 @@ RUN npm run build
 FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
 # Pick up OS security fixes published after the base image was built (e.g. curl), then drop privileges.
 USER root
-RUN apk upgrade --no-cache
+# apk upgrade cannot move nginx: the base image pins its exact version. When the image lags behind a
+# security release, take the newest patch of the same minor from nginx.org (signing key already in the image).
+RUN apk upgrade --no-cache \
+ && apk add --no-cache --upgrade \
+      --repository "https://nginx.org/packages/alpine/v$(cut -d. -f1,2 /etc/alpine-release)/main" \
+      'nginx~1.30' 'nginx-module-geoip~1.30' 'nginx-module-image-filter~1.30' \
+      'nginx-module-njs~1.30' 'nginx-module-xslt~1.30'
 USER 101
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY security-headers.conf /etc/nginx/security-headers.conf
