@@ -1,3 +1,43 @@
+# Changelog
+
+All notable changes, generated from Conventional Commits.
+
+## [0.5.1] - 2026-12-31
+
+### Build
+- **frontend:** Override minimatch to 11.0.1 for the open Dependabot alert (609fc3c)
+- **deps:** Bump the npm-minor-and-patch group across 1 directory with 16 updates (8093c39)
+- **frontend:** Apply prettier 3.10 template formatting (5454755)
+- **deps-dev:** Bump jsdom from 30.1.3 to 31.0.0 in /frontend (7bc3a3b)
+- **deps:** Bump python from `af8a5aa` to `9aaa474` in /backend (b1a8ed5)
+- **deps:** Bump node from `a34ab6d` to `116b800` in /frontend (0ac5c41)
+- **backend:** Update filelock and lock Pillow advisories away (4aa9e93)
+- **frontend:** Update npm dependencies and drop the minimatch override (03f73f9)
+- **frontend:** Take nginx security patches from nginx.org at build time (4438db1)
+- **deps:** Bump postgres from 17-alpine to 17-alpine in /deploy (505da68)
+- **deps:** Bump caddy from 2-alpine to 2-alpine in /deploy (b5d2319)
+- **deps:** Bump node from `116b800` to `deb5d66` in /frontend (1624160)
+- **deps:** Bump @angular/cdk (2c88983)
+- **deps:** Bump python from `9aaa474` to `6d1ef73` in /backend (ff59108)
+- **frontend:** Update js-yaml to 4.3.3 (aabe368)
+
+
+### CI
+- **deps:** Bump actions/setup-python from 6 to 7 (b784430)
+- **deps:** Group npm majors and hold the Python image on the tested minor (4b9be53)
+- **deps:** Bump SonarSource/sonarqube-scan-action from 8.4.1 to 8.5.0 (4ae1f62)
+- **deps:** Group CodeQL action bumps and hold PostgreSQL majors (65fd551)
+- **deps:** Bump the codeql-action group with 3 updates (0acb3b8)
+- **deps:** Bump SonarSource/sonarqube-scan-action from 8.5.0 to 9.0.0 (66d4688)
+
+
+### Documentation
+- Enrich README with architecture diagram, devsecops highlights, and quickstart (73b2632)
+
+
+### Security
+- **backend:** Accept Pillow CVE-2026-137940 until 2027-02-28 (6e263a9)
+
 ## [0.5.0] - 2026-11-08
 
 ### Bug fixes
@@ -127,9 +167,6 @@
 - **ui:** Install the ResizeObserver stub in beforeAll (f1c0cc9)
 - **ui:** One setup file for Clarity's global and the ResizeObserver stub (41bf179)
 
-# Changelog
-
-All notable changes, generated from Conventional Commits.
 
 ## [0.2.0] - 2026-11-08
 
@@ -184,6 +221,7 @@ All notable changes, generated from Conventional Commits.
 # Changelog
 
 All notable changes, generated from Conventional Commits.
+
 ## [0.1.0] - 2026-11-08
 
 ### Bug fixes
