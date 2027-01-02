@@ -45,7 +45,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "angular-eslint": "22.9.0",
     "eslint": "^10.17.0",
-    "jscpd": "^5.4.4",
+    "jscpd": "^5.5.0",
     "jsdom": "^31.3.0",
     "ng-openapi-gen": "^1.1.1",
     "prettier": "^3.10.3",
